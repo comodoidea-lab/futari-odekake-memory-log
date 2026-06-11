@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trip Records - ふたり日和</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Be+Vietnam+Pro:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#ffb4a8",
+                      "secondary-fixed": "#cceacf",
+                      "on-secondary-container": "#4e6953",
+                      "on-secondary-fixed-variant": "#334d38",
+                      "primary": "#9a4337",
+                      "on-tertiary-fixed-variant": "#584400",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#ebc246",
+                      "on-surface-variant": "#55423f",
+                      "on-primary-container": "#611911",
+                      "surface-container-high": "#f6e4e1",
+                      "surface-container-low": "#fff0ee",
+                      "on-error": "#ffffff",
+                      "on-background": "#221918",
+                      "on-tertiary-fixed": "#241a00",
+                      "tertiary-container": "#cda72c",
+                      "background": "#fff8f6",
+                      "secondary-container": "#c9e7cc",
+                      "on-primary-fixed": "#400201",
+                      "on-secondary-fixed": "#062010",
+                      "secondary": "#4a654f",
+                      "primary-container": "#e67e6e",
+                      "surface": "#fff8f6",
+                      "inverse-on-surface": "#ffedea",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "error-container": "#ffdad6",
+                      "inverse-surface": "#382e2c",
+                      "secondary-fixed-dim": "#b0ceb4",
+                      "tertiary-fixed": "#ffe08b",
+                      "surface-dim": "#e8d6d3",
+                      "primary-fixed": "#ffdad4",
+                      "tertiary": "#745b00",
+                      "surface-container-highest": "#f0dfdc",
+                      "inverse-primary": "#ffb4a8",
+                      "outline-variant": "#dbc1bc",
+                      "outline": "#88726e",
+                      "on-primary-fixed-variant": "#7c2d22",
+                      "on-tertiary-container": "#4f3d00",
+                      "surface-tint": "#9a4337",
+                      "surface-bright": "#fff8f6",
+                      "surface-variant": "#f0dfdc",
+                      "on-primary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#fceae7",
+                      "on-surface": "#221918",
+                      "on-secondary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "12px",
+                      "base": "8px",
+                      "lg": "40px",
+                      "xl": "64px",
+                      "margin-mobile": "20px",
+                      "margin-desktop": "48px",
+                      "xs": "4px",
+                      "md": "24px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "caption": [
+                              "Be Vietnam Pro"
+                      ],
+                      "body-md": [
+                              "Be Vietnam Pro"
+                      ],
+                      "label-md": [
+                              "Be Vietnam Pro"
+                      ],
+                      "body-lg": [
+                              "Be Vietnam Pro"
+                      ],
+                      "display-lg-mobile": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Hide scrollbar for horizontal scrolling but keep functionality */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        
+        /* Subtle bounce animation for interactable elements */
+        .hover-bounce:hover {
+            transform: scale(0.98);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md">
+<!-- TopNavBar (Web Only) -->
+<nav aria-label="Top Navigation" class="hidden md:flex justify-between items-center max-w-7xl mx-auto px-margin-desktop w-full h-20 bg-background dark:bg-background z-50 sticky top-0">
+<div class="font-display-lg text-display-lg text-primary dark:text-primary-fixed-dim">
+            ふたり日和
+        </div>
+<ul class="flex items-center gap-md">
+<li>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors flex items-center font-body-md text-body-md" href="#">
+                    Home
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors flex items-center font-body-md text-body-md" href="#">
+                    Wishlist
+                </a>
+</li>
+<li>
+<!-- Active State: Records -->
+<a aria-current="page" class="text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary dark:border-primary-fixed-dim pb-1 flex items-center font-body-md text-body-md" href="#">
+                    Records
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors flex items-center font-body-md text-body-md" href="#">
+                    Collections
+                </a>
+</li>
+<li>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors flex items-center font-body-md text-body-md" href="#">
+                    AI Planner
+                </a>
+</li>
+</ul>
+<div class="flex items-center gap-base">
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors hover-bounce">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant hover-bounce cursor-pointer">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A small circular profile picture of an elegant young adult couple standing close together, smiling warmly at the camera. The photo has a soft, nostalgic film-like quality with warm tones, reflecting a peaceful and happy memory. They are outdoors with a slightly blurred natural background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeUQYCr8yXOpw2pBG2w9ZIuGFKEHXTSdMK8xw7tpR4o-AbD3w4kRdoA5Ai8JaOAfDwmvRCweK6vFeil7IZHtyZ42mbNBQv4Nq0irHT8_BqsjnEIrVHX-nAWwzOzK5Z1SlzkvmhFVVMMWUZfNuKFuxjfyYObS6ts5QRC-X1GztLDNDyCqIxaB59twHufElIG8z6BRtyDQCIs5bg4-KQR3Upz-XGFLYUEMGwxxxYuvlQWZn78yGYoL7SCpN9jAk46e2ZI4hJcGfzn0o5"/>
+</div>
+</div>
+</nav>
+<!-- Main Content Layout -->
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-lg grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<!-- Left Column: Timeline & Recent Memories -->
+<main class="lg:col-span-7 flex flex-col gap-lg">
+<!-- Page Header -->
+<header>
+<h1 class="font-headline-md text-headline-md text-primary mb-xs">Our Journey</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Looking back at the beautiful moments we've shared.</p>
+</header>
+<!-- Recent Memories Horizontal Scroll -->
+<section aria-labelledby="recent-memories-title">
+<h2 class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-sm" id="recent-memories-title">Recent Memories</h2>
+<div class="flex overflow-x-auto hide-scrollbar gap-md pb-xs -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+<!-- Memory Card 1 -->
+<article class="flex-shrink-0 w-64 md:w-72 bg-surface-container-lowest rounded-[24px] overflow-hidden shadow-[0px_10px_30px_rgba(230,126,110,0.08)] hover-bounce cursor-pointer border border-surface-container">
+<div class="h-40 w-full overflow-hidden">
+<img alt="Paris trip" class="w-full h-full object-cover" data-alt="A beautiful wide shot of the Eiffel Tower in Paris during a soft, warm sunset. The sky is painted in delicate hues of pastel pink and warm cream, perfectly matching the UI aesthetic. The atmosphere is romantic, quiet, and nostalgic, capturing a cherished travel memory." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKGDZ6YEobp1gqloM_b-MA_fgrPIyALgdy3xmXcHpxx4b5Eh8EFCLXz8-Ab98Ln37-DGnYVqfXOtvpiAKk3R-R8nmNpLZeRsm_TvgF74SXb2p3WY0VA7Oc3u7KU1km6hat8z2b4lPvqpthq2A4lPkkn6Pozb3ckAgs2MC3HboINNvist-2aUecBTtnLB7_nZNZ-T9Ev93KPhn_MR1mSvIybYp4WLso3sm756CbHLcbUj3weGxwT91luVYjLejDGde2agzXeDn_zY6h"/>
+</div>
+<div class="p-sm">
+<h3 class="font-label-md text-label-md text-on-surface font-semibold">Spring in Paris</h3>
+<p class="font-caption text-caption text-on-surface-variant mt-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="calendar_today">calendar_today</span>
+                                April 12 - 16, 2024
+                            </p>
+</div>
+</article>
+<!-- Memory Card 2 -->
+<article class="flex-shrink-0 w-64 md:w-72 bg-surface-container-lowest rounded-[24px] overflow-hidden shadow-[0px_10px_30px_rgba(230,126,110,0.08)] hover-bounce cursor-pointer border border-surface-container">
+<div class="h-40 w-full overflow-hidden relative">
+<img alt="Kyoto temple" class="w-full h-full object-cover" data-alt="A serene view of a traditional Japanese temple in Kyoto surrounded by vibrant autumn foliage. The lighting is soft and golden, creating a peaceful, contemplative mood. The rich reds of the maple leaves echo the primary coral colors of the design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOKtdso-TqJbME6qeIXI9C5RaroWxQU-7xk2WhflyGXHiDcLAY-GI6vMN498tPIWMVuTf8vmGo_tr2hF647tt7CRlmFAtNx1xZFcJWpd3HQE3oOAILzm5s2ydusRIOsAq4HMDbNI4bttsBJKjF5kPaFvsFIhyF1UT2X6bEEAisHMc5-F77l3-X-lobs9TAf3fSRnPIEEtKOb-Xm57kkalnoHIfQRQotznfk_j4Fs-O26QTzWOKBMhOLZ-0ocg2PgUeDigcHjPYKZ1N"/>
+<!-- Stamp Icon Overlay -->
+<div class="absolute bottom-2 right-2 w-10 h-10 bg-surface-container-lowest rounded-full flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-tertiary-container filled" data-icon="local_post_office">local_post_office</span>
+</div>
+</div>
+<div class="p-sm">
+<h3 class="font-label-md text-label-md text-on-surface font-semibold">Kyoto Autumn Walk</h3>
+<p class="font-caption text-caption text-on-surface-variant mt-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="calendar_today">calendar_today</span>
+                                November 05, 2023
+                            </p>
+</div>
+</article>
+<!-- Memory Card 3 -->
+<article class="flex-shrink-0 w-64 md:w-72 bg-surface-container-lowest rounded-[24px] overflow-hidden shadow-[0px_10px_30px_rgba(230,126,110,0.08)] hover-bounce cursor-pointer border border-surface-container flex flex-col justify-center items-center h-full min-h-[240px] bg-surface-container-low border-dashed border-outline-variant">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center mb-sm">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</div>
+<span class="font-label-md text-label-md text-primary">New Memory</span>
+</article>
+</div>
+</section>
+<!-- Timeline Entries -->
+<section aria-labelledby="timeline-title" class="mt-md">
+<div class="flex justify-between items-end mb-md">
+<h2 class="font-headline-md text-headline-md text-on-background" id="timeline-title">Timeline</h2>
+<!-- Filter/Sort -->
+<button class="flex items-center gap-1 font-label-md text-label-md text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="sort">sort</span>
+                        Newest First
+                    </button>
+</div>
+<div class="relative border-l-2 border-surface-variant ml-3 md:ml-4 space-y-xl">
+<!-- Timeline Item 1 -->
+<div class="relative pl-md md:pl-lg">
+<!-- Node -->
+<div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-surface border-4 border-primary-container"></div>
+<!-- Content Box -->
+<div class="bg-surface-container-lowest rounded-[24px] p-md shadow-[0px_10px_30px_rgba(230,126,110,0.05)]">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-sm mb-sm">
+<div>
+<span class="font-caption text-caption text-secondary uppercase tracking-widest block mb-1">Dec 24, 2023</span>
+<h3 class="font-body-lg text-body-lg font-semibold text-on-background">Cozy Winter Getaway</h3>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                                Rented a small cabin in the snowy mountains. We spent the whole evening drinking hot cocoa and reading books by the fireplace. The perfect quiet Christmas together.
+                            </p>
+<!-- Photos -->
+<div class="grid grid-cols-2 gap-sm mb-md">
+<div class="rounded-lg overflow-hidden h-32">
+<img alt="Snowy cabin" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="A cozy wooden cabin nestled in a snowy forest during twilight. Warm, inviting yellow light spills from the small windows onto the pristine white snow. The scene evokes a feeling of gentle togetherness, warmth, and nostalgic winter romance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBabEJGighFjEWtng5syd7OtIyRPgnsO08BW9xn46IV11PpJ-XjYmh9hkz6E2B2KbBBmqCmx0SZyuepewP1eUn2-_8HY6L582NsrBTgBAhEr6b24ir_tJBUdNwus3B9UJDKdFC90DDMsF2Jxz388UgY59mXicJoGk8rQ2YJWhaQfpgZox4RbIjqkNkuzVb-26L-G6yVscFjQkPjP33BVbffEvefXn-nqhv2f-jGXHxOcY_QHE4gONWNYjEPS1GE6vYZjsNxyEFN6y3B"/>
+</div>
+<div class="rounded-lg overflow-hidden h-32">
+<img alt="Hot cocoa" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Two mugs of hot cocoa with marshmallows resting on a knitted blanket near a softly glowing fireplace. The lighting is intimate and warm, casting gentle shadows. The composition is tactile and emphasizes shared quiet moments." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB62NGxlAuRzqkFRa42sXW8NIhkroJgR8muBAqhKqDR_FuebvxeyF4rBMNKXFfC6XXRr0P0kjX2ZIv6DJ6djw_JLN5Si6VdLXipUDclHpSc67a63QG68jcc9G0T1o2c7z1s5iTc_1SmZuDkxmVJh0pGBpKc9QyGGjuQsHYD-iP6SAHaUmBM36jZa9EcnnSHPfldtjw8IA0x7CgSfZlCE6P4JYfqsav71xksNjo_p4NwDSTNPcf0mzed2oNVyxXF-ngVU4ak4ocKNt3x"/>
+</div>
+</div>
+<!-- Tags -->
+<div class="flex flex-wrap gap-xs">
+<span class="px-3 py-1 rounded-full bg-secondary-container/30 text-secondary font-caption text-caption">#Winter</span>
+<span class="px-3 py-1 rounded-full bg-secondary-container/30 text-secondary font-caption text-caption">#Relaxing</span>
+<span class="px-3 py-1 rounded-full bg-secondary-container/30 text-secondary font-caption text-caption">#Christmas</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-md md:pl-lg">
+<!-- Node -->
+<div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-surface border-4 border-tertiary-container"></div>
+<!-- Content Box -->
+<div class="bg-surface-container-lowest rounded-[24px] p-md shadow-[0px_10px_30px_rgba(230,126,110,0.05)]">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-sm mb-sm">
+<div>
+<span class="font-caption text-caption text-secondary uppercase tracking-widest block mb-1">Oct 15, 2023</span>
+<h3 class="font-body-lg text-body-lg font-semibold text-on-background">Our 3rd Anniversary Dinner</h3>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                                Finally tried that little Italian place downtown. The pasta was incredible, but the conversation was even better. Hard to believe it's been three years already.
+                            </p>
+<!-- Tags -->
+<div class="flex flex-wrap gap-xs">
+<span class="px-3 py-1 rounded-full bg-secondary-container/30 text-secondary font-caption text-caption">#Anniversary</span>
+<span class="px-3 py-1 rounded-full bg-secondary-container/30 text-secondary font-caption text-caption">#Dining</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Load More -->
+<div class="mt-lg flex justify-center">
+<button class="px-md py-sm rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low transition-colors hover-bounce flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="expand_more">expand_more</span>
+                        Load More Memories
+                    </button>
+</div>
+</section>
+</main>
+<!-- Right Column: Interactive Map / Context View (Sticky on Desktop) -->
+<aside class="hidden lg:block lg:col-span-5 relative">
+<div class="sticky top-28 bg-surface-container-lowest rounded-[24px] overflow-hidden shadow-[0px_10px_30px_rgba(230,126,110,0.08)] h-[calc(100vh-8rem)] flex flex-col border border-surface-container">
+<!-- Tab Header -->
+<div class="flex border-b border-surface-variant">
+<button class="flex-1 py-sm font-label-md text-label-md text-primary border-b-2 border-primary bg-surface-container-low">
+                        Map View
+                    </button>
+<button class="flex-1 py-sm font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors">
+                        Gallery View
+                    </button>
+</div>
+<!-- Map Container -->
+<div class="flex-grow relative bg-surface-dim overflow-hidden">
+<!-- Placeholder for Map -->
+<img alt="Map view" class="w-full h-full object-cover opacity-70" data-alt="A stylized, soft-toned top-down map view showing a region with subtle geographic features. The map uses a minimalist, modern aesthetic with gentle cream backgrounds, faint sage green landmasses, and delicate coral markers indicating visited spots. It feels like an elegant, personalized travel atlas." data-location="Japan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGNO9DzrdlqsMDgvVxO3HyS5U8Bch0hlIDU4Ce0kqdwkStTNKW3bc_4ZefH57qZPb8KyLg0SqIQKIrm5in2iE4wvekI-JT2jTEcb8COQ3paBjapYtdF4e7I_EsuRZ_2q6n26fG47uouSNqxDjfbEVZlHH5tA8CjZDodI1SR7C1mxLXgAm51_e6prcalW6VuxTfs_LKSzp9eMZIV7ClwwejjszjSsxo2Rw7qVUW0inLlVAazl1th9jIUEW7Un9eiETjja1CsatWK9my"/>
+<!-- Map Markers (CSS styled to match 'Stamp' aesthetic) -->
+<div class="absolute top-[30%] left-[40%] hover-bounce cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-md border-2 border-primary-container">
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+</div>
+<div class="absolute top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-[10px] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Kyoto</div>
+</div>
+<div class="absolute top-[60%] left-[20%] hover-bounce cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-md border-2 border-tertiary-container">
+<div class="w-3 h-3 rounded-full bg-tertiary-container"></div>
+</div>
+<div class="absolute top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-[10px] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">Fukuoka</div>
+</div>
+</div>
+<!-- Map Legend / Stats -->
+<div class="p-md bg-surface-container-lowest border-t border-surface-variant flex justify-around items-center">
+<div class="text-center">
+<span class="block font-display-lg text-display-lg text-primary">12</span>
+<span class="font-caption text-caption text-on-surface-variant">Places Visited</span>
+</div>
+<div class="w-px h-8 bg-surface-variant"></div>
+<div class="text-center">
+<span class="block font-display-lg text-display-lg text-secondary">45</span>
+<span class="font-caption text-caption text-on-surface-variant">Memories Saved</span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</body></html>

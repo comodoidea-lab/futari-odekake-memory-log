@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ふたり日和 - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Be+Vietnam+Pro:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#ffb4a8",
+                        "secondary-fixed": "#cceacf",
+                        "on-secondary-container": "#4e6953",
+                        "on-secondary-fixed-variant": "#334d38",
+                        "primary": "#9a4337",
+                        "on-tertiary-fixed-variant": "#584400",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ebc246",
+                        "on-surface-variant": "#55423f",
+                        "on-primary-container": "#611911",
+                        "surface-container-high": "#f6e4e1",
+                        "surface-container-low": "#fff0ee",
+                        "on-error": "#ffffff",
+                        "on-background": "#221918",
+                        "on-tertiary-fixed": "#241a00",
+                        "tertiary-container": "#cda72c",
+                        "background": "#fff8f6",
+                        "secondary-container": "#c9e7cc",
+                        "on-primary-fixed": "#400201",
+                        "on-secondary-fixed": "#062010",
+                        "secondary": "#4a654f",
+                        "primary-container": "#e67e6e",
+                        "surface": "#fff8f6",
+                        "inverse-on-surface": "#ffedea",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#382e2c",
+                        "secondary-fixed-dim": "#b0ceb4",
+                        "tertiary-fixed": "#ffe08b",
+                        "surface-dim": "#e8d6d3",
+                        "primary-fixed": "#ffdad4",
+                        "tertiary": "#745b00",
+                        "surface-container-highest": "#f0dfdc",
+                        "inverse-primary": "#ffb4a8",
+                        "outline-variant": "#dbc1bc",
+                        "outline": "#88726e",
+                        "on-primary-fixed-variant": "#7c2d22",
+                        "on-tertiary-container": "#4f3d00",
+                        "surface-tint": "#9a4337",
+                        "surface-bright": "#fff8f6",
+                        "surface-variant": "#f0dfdc",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#fceae7",
+                        "on-surface": "#221918",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "base": "8px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "48px",
+                        "xs": "4px",
+                        "md": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "caption": ["Be Vietnam Pro"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "label-md": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar (Web) -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container-low py-md px-base shadow-sm z-50">
+<div class="mb-xl px-4 flex items-center gap-base">
+<div class="w-12 h-12 rounded-full overflow-hidden shrink-0 border-2 border-surface-container-highest">
+<img alt="Couple profile picture" class="w-full h-full object-cover" data-alt="A warm, candid portrait of a happy Japanese couple in their late 20s. They are laughing naturally together in a sunlit park with gentle bokeh in the background. The lighting is soft and golden, evoking a sense of gentle togetherness and modern romance. The overall color palette is warm, favoring soft cream, terracotta, and sage green tones to match the app's brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmuTCtkWlMGjgFeMCCRsIZsk7sLCYeYU3mP291uTDv0dHRlKpTAS1-0KcN4G1XxwO-0hMKMhrVhnNGSWFDo9_bnLG-XKOaqD8pcr_eQz_6Tb9ktTAS2DKlGsoZ-_herwNXA_0j1xivHYqpbYRSx2yxTio4YuV3HWNLQg6a-sZ_Lpw3AzeOQT6tYN3aEKZQnB5QpKBbW80t43edMsBMC_NtgBvASx0gjQ_d7OHESxrdENmCVWExiEzyE5Uxx6CWAPRjY4fkQQpkd9VE"/>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary truncate">ふたり日和</h1>
+<p class="font-caption text-caption text-on-surface-variant truncate">Planning our journey</p>
+</div>
+</div>
+<button class="mb-lg mx-4 bg-primary-container text-on-primary-container font-label-md text-label-md py-3 rounded-xl flex items-center justify-center gap-2 hover:scale-98 transition-transform duration-200 shadow-sm hover:shadow-md">
+<span class="material-symbols-outlined icon-fill">add</span>
+            New Memory
+        </button>
+<div class="flex-1 flex flex-col gap-xs">
+<a class="flex items-center gap-base bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined icon-fill">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">favorite</span>
+<span class="font-label-md text-label-md group-hover:text-primary transition-colors">Wishlist</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">auto_stories</span>
+<span class="font-label-md text-label-md group-hover:text-primary transition-colors">Records</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">auto_awesome_motion</span>
+<span class="font-label-md text-label-md group-hover:text-primary transition-colors">Collections</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">assistant_device</span>
+<span class="font-label-md text-label-md group-hover:text-primary transition-colors">AI Planner</span>
+</a>
+</div>
+<div class="mt-auto border-t border-outline-variant pt-4 flex flex-col gap-xs">
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-margin-mobile md:p-margin-desktop min-h-screen">
+<!-- Mobile TopAppBar Context -->
+<div class="md:hidden flex justify-between items-center mb-lg h-20 bg-background w-full">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary">ふたり日和</h1>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[32px]">settings</span>
+</button>
+</div>
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<!-- Left Column: Main Dashboard -->
+<div class="lg:col-span-8 flex flex-col gap-xl">
+<!-- Hero Card -->
+<div class="relative rounded-[24px] overflow-hidden bg-surface shadow-[0_10px_30px_rgba(230,126,110,0.08)] group hover:scale-[0.99] transition-transform duration-300 min-h-[320px] flex items-end">
+<img alt="Beautiful sunset view" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A breathtaking, wide-angle shot of a serene coastal sunset viewed from a slightly elevated vantage point. The sky is painted in warm terracotta, peach, and soft lavender hues, reflecting perfectly on the calm ocean surface. In the foreground, silhouetted gentle pampas grass sways slightly. The lighting is golden hour perfection, creating a nostalgic, warm, and romantic mood that aligns perfectly with the gentle togetherness aesthetic of the app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBUKIDrUKS7NY_NFpUoJUa08h6XeXBIVIIBEbs42R4mIRNGHH_RmfrBlDhKhd6cUlbJKNqv0mnV2Y_eUk5vvedOe2LL2ohFn9ZDvUlKEITbModAI7C20UQjYVpdc84Aa9ECriykm6gOaQPINYNS1vB_SKnKHEBbfeCQjh_rWl-Jolo-p4epXjkcyOgXpgsUIeMiPavoo15r6c84mL_gKzw86iSnVVzLB_l3pr3G0WanF93aYEmojjO-XB0GnXWiaIN6aoYiB2uxXqy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+<div class="relative z-10 p-lg w-full">
+<p class="font-label-md text-label-md text-surface-container-highest mb-1 opacity-90">Welcome back to your shared journey,</p>
+<h2 class="font-display-lg text-display-lg text-white mb-2">Kenji &amp; Yui</h2>
+<div class="flex items-center gap-2 mt-4">
+<span class="inline-flex items-center gap-1 bg-surface-container/20 backdrop-blur-md text-white font-caption text-caption px-3 py-1.5 rounded-full border border-white/10">
+<span class="material-symbols-outlined text-[16px] icon-fill">wb_sunny</span>
+                                Perfect day for a walk
+                            </span>
+</div>
+</div>
+</div>
+<!-- Next Adventure & Recent Memory Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Next Adventure (AI Planner Suggestion) -->
+<div class="bg-white rounded-[24px] p-md shadow-[0_10px_30px_rgba(230,126,110,0.08)] flex flex-col border border-surface-variant">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-headline-md text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">assistant_device</span>
+                                Next Adventure
+                            </h3>
+<span class="bg-secondary-container/30 text-secondary font-caption text-caption px-2 py-1 rounded-md">Suggested</span>
+</div>
+<div class="rounded-xl overflow-hidden mb-4 h-40 relative group">
+<img alt="Cozy cafe interior" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A bright, airy, and exceptionally cozy modern Japanese cafe interior. Sunlight streams through large windows onto minimalist wooden tables and chairs. Potted green plants add an organic touch to the clean white walls. Two steaming cups of artisanal coffee sit on a table near the window. The aesthetic is warm, minimalist, and deeply inviting, emphasizing natural textures and calm spaces suitable for a couple's weekend retreat." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLtja6uh9z_HYmaJ5yDT_7bAt_ffuscaN27qaCrMVCVLw7D7AMMx8uS-cFU3CyvOYoth11-XhkyTz6Z6kT34Bt49QLhSn0kR-YPoFPHXAQbJTIBReOWcmsmXePQt_kaoAV-HO-SyNYa4cozgo5SSEBmZmUBcZTY6J3V-OMQPSpa0abXNOWPxnctMlHYfvIToBCg-VHp9npryM2caXuaKvBBAvcKMIrqQHfgJiAtdZAQJA2-IIOzau5kNFUYNr-hrRJ6o4RYxofYvmH"/>
+<div class="absolute bottom-2 right-2 bg-white/90 backdrop-blur px-2 py-1 rounded shadow-sm text-caption font-label-md text-on-surface">Kamakura</div>
+</div>
+<h4 class="font-body-lg text-body-lg text-on-background mb-1">Hidden Garden Cafe Walk</h4>
+<p class="font-caption text-caption text-on-surface-variant mb-4 line-clamp-2">A gentle 3km route through quiet alleys, ending at a highly-rated hidden cafe with matcha sweets.</p>
+<div class="mt-auto flex gap-2">
+<span class="text-xs bg-surface-container text-on-surface-variant px-2 py-1 rounded-md">#Relaxing</span>
+<span class="text-xs bg-surface-container text-on-surface-variant px-2 py-1 rounded-md">#Cafe</span>
+</div>
+</div>
+<!-- Recent Memory -->
+<div class="bg-white rounded-[24px] p-md shadow-[0_10px_30px_rgba(230,126,110,0.08)] flex flex-col border border-surface-variant">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-headline-md text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">auto_stories</span>
+                                Recent Memory
+                            </h3>
+<span class="text-on-surface-variant font-caption text-caption">2 days ago</span>
+</div>
+<div class="rounded-xl overflow-hidden mb-4 h-40 relative group">
+<img alt="Couple walking" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A candid photo captured from behind of a couple walking hand-in-hand down a quiet, picturesque cobblestone street lined with traditional wooden townhouses. The soft afternoon light casts gentle shadows, highlighting the tactile textures of the buildings and the warmth of the scene. The color palette focuses on earthy tones, soft browns, and sage greens, perfectly capturing a nostalgic, lived-in, and deeply personal moment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjvbITzuG2aVAlq0Bd2oAWj_B0N_NKU0gV4HNuC8euF1D8Qqq9KGnEqbqf90EI09mvHOwGM5b6MqNGcEFzchCNJNXwtoi25xnvC_E4JnzMJx8EF3VDfBaZq_jxfpO5s0xyPnHuzTG0Io4Mip-OH1wHTvDWjL9DUpmaVpvholHc-sYqwtFtwP7izSu2v2XRPQFlAnwOPGuYhKnkCpf4bSTcJO114ODGRVFxp7lYDorKvSX2y-xEoVFgt0Hu-jmHRYGdjjxsgJsw-1zc"/>
+<!-- Stamp Overlay -->
+<div class="absolute -bottom-3 -right-3 w-16 h-16 bg-tertiary-container rounded-full border-4 border-white flex items-center justify-center shadow-md rotate-12 z-10">
+<span class="material-symbols-outlined text-white text-[24px]">verified</span>
+</div>
+</div>
+<h4 class="font-body-lg text-body-lg text-on-background mb-1">Kyoto Autumn Stroll</h4>
+<p class="font-caption text-caption text-on-surface-variant mb-4">Wandering around Arashiyama. The leaves were just starting to turn.</p>
+<button class="mt-auto text-primary font-label-md text-label-md flex items-center gap-1 hover:text-primary-container transition-colors w-fit">
+                            View full record <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Sidebar: Stats & Actions -->
+<div class="lg:col-span-4 flex flex-col gap-xl">
+<!-- Quick Stats Bento -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low rounded-[24px] p-6 flex flex-col items-center justify-center text-center shadow-sm border border-outline-variant hover:scale-98 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-[32px] text-primary mb-2">flight_takeoff</span>
+<span class="font-display-lg text-display-lg text-on-background leading-none mb-1">24</span>
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Trips</span>
+</div>
+<div class="bg-surface-container-low rounded-[24px] p-6 flex flex-col items-center justify-center text-center shadow-sm border border-outline-variant hover:scale-98 transition-transform cursor-pointer">
+<div class="relative mb-2">
+<span class="material-symbols-outlined text-[32px] text-tertiary-container">approval</span>
+<div class="absolute -top-1 -right-1 w-3 h-3 bg-error rounded-full border-2 border-surface-container-low"></div>
+</div>
+<span class="font-display-lg text-display-lg text-on-background leading-none mb-1">15</span>
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Stamps</span>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="bg-white rounded-[24px] p-md shadow-[0_10px_30px_rgba(230,126,110,0.08)] border border-surface-variant">
+<h3 class="font-headline-md text-headline-md text-on-background mb-4">Quick Actions</h3>
+<div class="flex flex-col gap-3">
+<button class="w-full bg-surface-container hover:bg-surface-container-high text-on-background font-label-md text-label-md py-4 px-4 rounded-xl flex items-center gap-3 transition-colors text-left group">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary icon-fill">favorite</span>
+</div>
+<div>
+<div class="font-medium">Add to Wishlist</div>
+<div class="text-caption text-on-surface-variant font-caption">Save a spot for later</div>
+</div>
+</button>
+<button class="w-full bg-surface-container hover:bg-surface-container-high text-on-background font-label-md text-label-md py-4 px-4 rounded-xl flex items-center gap-3 transition-colors text-left group">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary icon-fill">edit_document</span>
+</div>
+<div>
+<div class="font-medium">Record a Trip</div>
+<div class="text-caption text-on-surface-variant font-caption">Document your latest journey</div>
+</div>
+</button>
+</div>
+</div>
+<!-- Mini Weather/Vibe Widget -->
+<div class="bg-gradient-to-br from-surface-container-low to-surface-container-high rounded-[24px] p-md shadow-sm border border-outline-variant/50 relative overflow-hidden">
+<div class="relative z-10 flex items-center justify-between">
+<div>
+<p class="font-caption text-caption text-on-surface-variant mb-1">Current Mood</p>
+<h4 class="font-headline-md text-headline-md text-primary">Relaxed &amp; Ready</h4>
+</div>
+<span class="material-symbols-outlined text-[48px] text-tertiary-container opacity-80">coffee</span>
+</div>
+<!-- Decorative subtle blur -->
+<div class="absolute -right-8 -bottom-8 w-32 h-32 bg-primary-container/20 rounded-full blur-2xl"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-background border-t border-outline-variant pb-safe z-50">
+<div class="flex justify-around items-center h-16 px-4">
+<a class="flex flex-col items-center justify-center w-full text-primary scale-98 transition-transform" href="#">
+<span class="material-symbols-outlined icon-fill">home</span>
+<span class="text-[10px] font-label-md mt-1 font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="text-[10px] font-label-md mt-1">Wishlist</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="text-[10px] font-label-md mt-1">Records</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">assistant_device</span>
+<span class="text-[10px] font-label-md mt-1">AI Planner</span>
+</a>
+</div>
+</nav>
+</body></html>

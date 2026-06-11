@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ふたり日和 - コレクション</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#241a00",
+                        "on-primary-fixed": "#400201",
+                        "outline": "#88726e",
+                        "background": "#fff8f6",
+                        "on-primary-fixed-variant": "#7c2d22",
+                        "primary": "#9a4337",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#745b00",
+                        "secondary": "#4a654f",
+                        "primary-container": "#e67e6e",
+                        "on-secondary-fixed-variant": "#334d38",
+                        "on-secondary-fixed": "#062010",
+                        "surface-container-low": "#fff0ee",
+                        "surface-tint": "#9a4337",
+                        "tertiary-container": "#cda72c",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#cceacf",
+                        "surface-dim": "#e8d6d3",
+                        "primary-fixed": "#ffdad4",
+                        "on-secondary-container": "#4e6953",
+                        "surface-bright": "#fff8f6",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#ebc246",
+                        "secondary-container": "#c9e7cc",
+                        "outline-variant": "#dbc1bc",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#ffb4a8",
+                        "on-primary-container": "#611911",
+                        "secondary-fixed-dim": "#b0ceb4",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "surface-container-high": "#f6e4e1",
+                        "on-surface-variant": "#55423f",
+                        "on-tertiary-container": "#4f3d00",
+                        "on-error": "#ffffff",
+                        "surface": "#fff8f6",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#584400",
+                        "inverse-on-surface": "#ffedea",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#f0dfdc",
+                        "surface-container": "#fceae7",
+                        "on-surface": "#221918",
+                        "on-background": "#221918",
+                        "surface-variant": "#f0dfdc",
+                        "inverse-surface": "#382e2c",
+                        "tertiary-fixed": "#ffe08b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "margin-desktop": "48px",
+                        "xl": "64px",
+                        "md": "24px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "lg": "40px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Be Vietnam Pro"],
+                        "caption": ["Be Vietnam Pro"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "display-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #fff8f6; }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background font-body-md antialiased min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface flex justify-between items-center w-full px-margin-mobile h-16 md:hidden">
+<div class="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 bg-surface-container-highest">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A close-up, warm-toned profile photo of a young woman smiling gently in a sunlit park. The lighting is soft and golden, fitting a warm cream and coral aesthetic. The mood is approachable and serene." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvjaXv-tyK0bgZpnC6UL3H5QysZQ42BLMT6ffLbGPZlGWr7cq1S1jv8YM3lFHpcbC7sN0WfUOSzE5pXSTVlvZ6sClBB-UxkvKTyVvfZWuP9Qx5C-qt9ohd6XSEkuE0BdhWshrIvMrWsbTea8NMGZQajHBBFqW8nTYk2rjQcTBQw8Ni8CIAfZ_GxMODVJavgjLSdoDbKjtqKH5EpDjexJnA7BffsgNGd1z2CSyfBe-aGZfJe69Bo-L5qa07HVvSDzwFOAOdoRaoR-Vr"/>
+</div>
+<h1 class="text-headline-md font-headline-md text-primary truncate mx-4">コレクション</h1>
+<button class="w-8 h-8 flex items-center justify-center text-primary hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+</header>
+<!-- Desktop Top Nav Placeholder -->
+<header class="hidden md:flex fixed top-0 w-full z-50 bg-surface h-20 items-center px-margin-desktop justify-between border-b border-surface-variant">
+<h1 class="text-headline-md font-headline-md text-primary">ふたり日和</h1>
+<nav class="flex gap-8 items-center">
+<a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2" href="#"><span class="material-symbols-outlined">home</span>Home</a>
+<a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2" href="#"><span class="material-symbols-outlined">favorite</span>Wishlist</a>
+<a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2" href="#"><span class="material-symbols-outlined">map</span>Records</a>
+<a class="text-body-md font-body-md text-primary flex items-center gap-2 relative" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_stories</span>Collections
+                <svg class="absolute -bottom-2 left-0 w-full h-2 text-primary" preserveaspectratio="none" viewbox="0 0 100 10"><path d="M0 5 Q 50 10 100 5" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
+</a>
+<a class="text-body-md font-body-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2" href="#"><span class="material-symbols-outlined">auto_awesome</span>AI Planner</a>
+</nav>
+</header>
+<!-- Main Content -->
+<main class="pt-20 md:pt-32 px-margin-mobile md:px-margin-desktop max-w-[1200px] mx-auto space-y-md">
+<section class="text-center md:text-left mb-lg">
+<h2 class="text-display-lg-mobile md:text-display-lg font-headline-md text-on-surface mb-xs">My Collections</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant">ふたりの思い出を集めよう</p>
+</section>
+<!-- Bento Grid for Collections -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Card 1: 100 Famous Castles -->
+<article class="bg-surface-container-lowest rounded-[24px] p-6 shadow-[0px_10px_30px_rgba(230,126,110,0.08)] cursor-pointer hover:scale-[0.98] transition-transform duration-200" onclick="toggleDetails('castles')">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary-fixed-dim shadow-sm">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">castle</span>
+</div>
+<span class="bg-surface-variant text-on-surface-variant text-caption font-caption px-3 py-1 rounded-full">History</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">日本百名城</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6">全国のお城を巡る旅。</p>
+<div class="space-y-2">
+<div class="flex justify-between text-label-md font-label-md text-primary">
+<span>Progress</span>
+<span>12 / 100</span>
+</div>
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 12%;"></div>
+</div>
+</div>
+</article>
+<!-- Card 2: Roadside Stations -->
+<article class="bg-surface-container-lowest rounded-[24px] p-6 shadow-[0px_10px_30px_rgba(230,126,110,0.08)] cursor-pointer hover:scale-[0.98] transition-transform duration-200" onclick="toggleDetails('stations')">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">storefront</span>
+</div>
+<span class="bg-surface-variant text-on-surface-variant text-caption font-caption px-3 py-1 rounded-full">Drive</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">道の駅スタンプ</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6">ドライブのついでに寄り道。</p>
+<div class="space-y-2">
+<div class="flex justify-between text-label-md font-label-md text-secondary">
+<span>Progress</span>
+<span>45 / 1000+</span>
+</div>
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 4.5%;"></div>
+</div>
+</div>
+</article>
+<!-- Card 3: Local Ramen Master -->
+<article class="bg-surface-container-lowest rounded-[24px] p-6 shadow-[0px_10px_30px_rgba(230,126,110,0.08)] cursor-pointer hover:scale-[0.98] transition-transform duration-200" onclick="toggleDetails('ramen')">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">ramen_dining</span>
+</div>
+<span class="bg-surface-variant text-on-surface-variant text-caption font-caption px-3 py-1 rounded-full">Gourmet</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">ご当地ラーメン</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mb-6">全国各地の至高の一杯を求めて。</p>
+<div class="space-y-2">
+<div class="flex justify-between text-label-md font-label-md text-primary">
+<span>Progress</span>
+<span>8 / 47</span>
+</div>
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 17%;"></div>
+</div>
+</div>
+</article>
+</div>
+<!-- Detail Grid (Initially Hidden) - Castles Example -->
+<div class="hidden mt-lg bg-surface-container-lowest rounded-[24px] p-6 md:p-8 shadow-[0px_10px_30px_rgba(230,126,110,0.08)]" id="castles-details">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-headline-md font-headline-md text-on-surface flex items-center gap-2"><span class="material-symbols-outlined text-tertiary">castle</span> 日本百名城 (12/100)</h3>
+<button class="text-on-surface-variant hover:text-primary" onclick="toggleDetails('castles')"><span class="material-symbols-outlined">close</span></button>
+</div>
+<div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-4">
+<!-- Unlocked Items (Colorful) -->
+<div class="flex flex-col items-center gap-1 group relative">
+<div class="w-14 h-14 rounded-full bg-tertiary-fixed flex items-center justify-center shadow-sm relative overflow-hidden border-2 border-tertiary">
+<img alt="Himeji Castle" class="absolute inset-0 w-full h-full object-cover opacity-80" data-alt="A beautifully lit close-up of traditional Japanese castle architecture, featuring white walls and dark grey sloping roofs. The sky is bright and clear. Warm vintage tone overlay fitting a scrapbook aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDo7SXC4AEv6AFT-xAQrGz7mF6XtqTUWGzeVOSRIFkNYQq3B-KBQT2qMd8TI8lmMkZOpdpC3jRnELBsRRUCtx8jMl6iSJk63zt1L05THYBkmBr4JI6ksYIqeGen3P2ZrmdJXzbc7spask2b8pzrRkA2sZHkp9ZmBF3psAnZxFhk-DteJf8U2v3f3ZqbHXA-ZdOAc1hYspW9ZTpseUqHAtmDPYQsFx5VHnnRwZY3kwXUo7WOKO5miJl6WlIJW4uvk7OeBGcqLcMSxnUm"/>
+</div>
+<span class="text-caption font-caption text-on-surface text-center leading-tight">姫路城</span>
+</div>
+<div class="flex flex-col items-center gap-1 group relative">
+<div class="w-14 h-14 rounded-full bg-tertiary-fixed flex items-center justify-center shadow-sm relative overflow-hidden border-2 border-tertiary">
+<img alt="Matsumoto Castle" class="absolute inset-0 w-full h-full object-cover opacity-80" data-alt="A striking view of a dark wooden Japanese castle reflecting in a surrounding moat. Warm afternoon sunlight hits the structure. Soft, organic film-like texture applied to match a nostalgic memory vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3ulgX4GLqC_lzytosGXXEC2PwcuKWC0VNStth03AfZx8118BNvjxT7s7ibwcBCdLTwGFr5Qf5JeWU3BSSVEb2f9eliiDGUVogAyT8CsVH8ElsGFU3tKiZPukbddiHKg_OYj6hV0bOe_HZA6GnYwUS5123sQKv_68xk8WPH5trfdboDZeOjEGsebGpr5vac3849IgIFQv070mnmLKDe6zgdSY-av5J2MsmaFunb6WcBOKzmbUsVIfx_CdTC1HrdmGaaouY2-G5zr8f"/>
+</div>
+<span class="text-caption font-caption text-on-surface text-center leading-tight">松本城</span>
+</div>
+<div class="flex flex-col items-center gap-1 group relative">
+<div class="w-14 h-14 rounded-full bg-tertiary-fixed flex items-center justify-center shadow-sm border-2 border-tertiary">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">castle</span>
+</div>
+<span class="text-caption font-caption text-on-surface text-center leading-tight">熊本城</span>
+</div>
+<!-- Locked Items (Greyed Out) -->
+<div class="flex flex-col items-center gap-1 opacity-40">
+<div class="w-14 h-14 rounded-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">lock</span>
+</div>
+<span class="text-caption font-caption text-outline text-center leading-tight">???</span>
+</div>
+<div class="flex flex-col items-center gap-1 opacity-40">
+<div class="w-14 h-14 rounded-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">lock</span>
+</div>
+<span class="text-caption font-caption text-outline text-center leading-tight">???</span>
+</div>
+<div class="flex flex-col items-center gap-1 opacity-40">
+<div class="w-14 h-14 rounded-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">lock</span>
+</div>
+<span class="text-caption font-caption text-outline text-center leading-tight">???</span>
+</div>
+<div class="flex flex-col items-center gap-1 opacity-40">
+<div class="w-14 h-14 rounded-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">lock</span>
+</div>
+<span class="text-caption font-caption text-outline text-center leading-tight">???</span>
+</div>
+<div class="flex flex-col items-center gap-1 opacity-40">
+<div class="w-14 h-14 rounded-full bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">lock</span>
+</div>
+<span class="text-caption font-caption text-outline text-center leading-tight">???</span>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-surface-container shadow-[0px_-2px_10px_rgba(230,126,110,0.08)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-primary-container/50 transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-md font-label-md mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-primary-container/50 transition-colors" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="text-label-md font-label-md mt-1">Wishlist</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-primary-container/50 transition-colors" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="text-label-md font-label-md mt-1">Records</span>
+</a>
+<!-- Active Tab -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<span class="text-label-md font-label-md mt-1">Collections</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-primary-container/50 transition-colors" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="text-label-md font-label-md mt-1">AI Planner</span>
+</a>
+</nav>
+<script>
+        function toggleDetails(id) {
+            // Simple toggle for the example
+            const details = document.getElementById('castles-details');
+            if (id === 'castles') {
+                if (details.classList.contains('hidden')) {
+                    details.classList.remove('hidden');
+                    // Smooth scroll to details
+                    setTimeout(() => {
+                        details.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 100);
+                } else {
+                    details.classList.add('hidden');
+                }
+            } else {
+                alert('Details for ' + id + ' would expand here in a real app.');
+            }
+        }
+    </script>
+</body></html>

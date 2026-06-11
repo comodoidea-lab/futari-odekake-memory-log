@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wishlist - ふたり日和</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#ffb4a8",
+                        "secondary-fixed": "#cceacf",
+                        "on-secondary-container": "#4e6953",
+                        "on-secondary-fixed-variant": "#334d38",
+                        "primary": "#9a4337",
+                        "on-tertiary-fixed-variant": "#584400",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ebc246",
+                        "on-surface-variant": "#55423f",
+                        "on-primary-container": "#611911",
+                        "surface-container-high": "#f6e4e1",
+                        "surface-container-low": "#fff0ee",
+                        "on-error": "#ffffff",
+                        "on-background": "#221918",
+                        "on-tertiary-fixed": "#241a00",
+                        "tertiary-container": "#cda72c",
+                        "background": "#fff8f6",
+                        "secondary-container": "#c9e7cc",
+                        "on-primary-fixed": "#400201",
+                        "on-secondary-fixed": "#062010",
+                        "secondary": "#4a654f",
+                        "primary-container": "#e67e6e",
+                        "surface": "#fff8f6",
+                        "inverse-on-surface": "#ffedea",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#382e2c",
+                        "secondary-fixed-dim": "#b0ceb4",
+                        "tertiary-fixed": "#ffe08b",
+                        "surface-dim": "#e8d6d3",
+                        "primary-fixed": "#ffdad4",
+                        "tertiary": "#745b00",
+                        "surface-container-highest": "#f0dfdc",
+                        "inverse-primary": "#ffb4a8",
+                        "outline-variant": "#dbc1bc",
+                        "outline": "#88726e",
+                        "on-primary-fixed-variant": "#7c2d22",
+                        "on-tertiary-container": "#4f3d00",
+                        "surface-tint": "#9a4337",
+                        "surface-bright": "#fff8f6",
+                        "surface-variant": "#f0dfdc",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#fceae7",
+                        "on-surface": "#221918",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "base": "8px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "48px",
+                        "xs": "4px",
+                        "md": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "caption": ["Be Vietnam Pro"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "label-md": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "display-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1rem;
+        }
+        @media (min-width: 768px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+        }
+        
+        .scale-98:active { transform: scale(0.98); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col md:flex-row">
+<!-- Desktop Side Navigation -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container-low shadow-sm py-md px-base z-50">
+<div class="mb-xl px-4 flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest mb-sm overflow-hidden flex-shrink-0">
+<img alt="Couple profile picture" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTq8Up9gqF-3rFfcWHI2fZPDftW_-dPeL-_aYqI465ghLTLf6sljKqySizZJeD7y_0Wnc-jkbbncPQp4PIo_0x_GlrpRNRWdE79Alu3bkiwmixtVYfe6OOYjy5OUMVEq6G5t7J-FHF8gm0l6WVpYMpFQuZFYdMTj0wf1gR8xrTR7HXUpkbGOKKEScRtf_GFM5DBoraZaVFiCTlqI9BCA857BluQOu72xw3apg5rdfL2vUkGQRgcSSbgS6gNkwjNHT0KVBMOf_5tquw"/>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary text-center">ふたり日和</h1>
+<p class="font-caption text-caption text-on-surface-variant mt-xs">Planning our journey</p>
+</div>
+<button class="mb-lg mx-4 bg-primary-container text-on-primary-container font-label-md text-label-md py-3 px-4 rounded-lg flex items-center justify-center gap-sm hover:opacity-90 transition-opacity active:scale-98">
+<span class="material-symbols-outlined">add</span>
+            New Memory
+        </button>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">home</span>
+                Home
+            </a>
+<a class="flex items-center gap-base bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 font-label-md text-label-md active:scale-98 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+                Wishlist
+            </a>
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">auto_stories</span>
+                Records
+            </a>
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">auto_awesome_motion</span>
+                Collections
+            </a>
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">assistant_device</span>
+                AI Planner
+            </a>
+</nav>
+<div class="mt-auto space-y-1 pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 hover:bg-surface-container-high transition-all rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">help</span>
+                Support
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- Mobile Top App Bar (Only visible on mobile) -->
+<header class="md:hidden w-full h-20 bg-background flex justify-between items-center px-margin-mobile z-40 sticky top-0">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary">ふたり日和</h1>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="User profile photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBH8ubnwTrt3-SPUY_HvWbT6owFNq0bUpGqb729KNpWSGviyHwiOMEJargi2NGSgkUc-Ieh8e6pHSG8ijfZh3OYllkWLqI1iG473RsSSXRRZjFSk_ChccE8G758eZj9BJi1i3P8VZ028od545A0Uzxg_RmVIC-IVFfnyZ7L7PgBqex73XedTWKyoZr9cQ2zYSg0OtcXaNbfx3s-Z0v2XGYNDoBKo1gpDceGYj5rJhGV3wKU4oIiamqykg2JM0AzRdsRE6qh_bm6-W3"/>
+</div>
+</div>
+</header>
+<!-- Desktop Header & Search -->
+<div class="hidden md:flex w-full h-24 bg-background items-center justify-between px-margin-desktop sticky top-0 z-40 bg-opacity-90 backdrop-blur-sm">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-4 top-1/2 transform -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-outline-variant rounded-full py-3 pl-12 pr-4 font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search our wishes..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</div>
+<!-- Content Canvas -->
+<div class="flex-1 px-margin-mobile md:px-margin-desktop py-lg max-w-7xl mx-auto w-full">
+<div class="mb-lg">
+<h2 class="font-headline-md text-headline-md text-on-background mb-2">Our Wishlist</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Places we want to explore together.</p>
+</div>
+<!-- Filter Chips -->
+<div class="flex overflow-x-auto pb-4 mb-md gap-sm no-scrollbar">
+<button class="px-4 py-2 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md whitespace-nowrap active:scale-98 transition-transform">
+                    All
+                </button>
+<button class="px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest font-label-md text-label-md whitespace-nowrap active:scale-98 transition-colors">
+                    Gourmet
+                </button>
+<button class="px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest font-label-md text-label-md whitespace-nowrap active:scale-98 transition-colors">
+                    Scenery
+                </button>
+<button class="px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest font-label-md text-label-md whitespace-nowrap active:scale-98 transition-colors">
+                    Hot Springs
+                </button>
+<button class="px-4 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest font-label-md text-label-md whitespace-nowrap active:scale-98 transition-colors">
+                    Stays
+                </button>
+</div>
+<!-- Masonry Grid -->
+<div class="masonry-grid">
+<!-- Card 1 -->
+<div class="masonry-item bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(154,67,55,0.05)] group cursor-pointer active:scale-98 transition-transform duration-200">
+<div class="relative h-64 w-full">
+<img alt="Hakone Onsen Retreat" class="w-full h-full object-cover" data-alt="A serene outdoor Japanese hot spring (onsen) setting in autumn. Steam gently rises from the clear, warm water. The surrounding nature features vibrant red and orange maple leaves reflecting on the surface. The mood is tranquil, romantic, and deeply relaxing, using a natural color palette with warm coral and sage green undertones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKJ991sSSlJdzXurgztgreetGW7iThLwdcAg9rr7F9d0eatxVH_t9QVFOpIbrybLhne5S2a-om_UnuD2kHU2w446iCUfxIDfSsFh0tiUwTY6TzvF3ky3fG1N6Trp80oJt-n6VAUpzYInYv0Cc2T2b5gXELTrYULBailoxyg3m3DueWFk7JuYHVuVraMsD932kWxdFEL9DUsIE78npU3IBOPimhF5-5BwNK-ZemwVHjoesY87npk2k9OYw53Ryy1Xiz-fc4SHlNT0Tm"/>
+<button class="absolute top-4 right-4 p-2 bg-surface-container-lowest bg-opacity-80 backdrop-blur-sm rounded-full text-primary hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<div class="absolute bottom-4 left-4 flex gap-2">
+<span class="px-2 py-1 bg-secondary bg-opacity-20 backdrop-blur-md rounded text-on-surface font-caption text-caption">#HotSprings</span>
+</div>
+</div>
+<div class="p-md">
+<h3 class="font-headline-md text-headline-md text-on-background mb-xs group-hover:text-primary transition-colors">Hakone Private Onsen</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">A quiet weekend getaway with a private open-air bath overlooking the autumn mountains. Perfect for unwinding.</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="masonry-item bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(154,67,55,0.05)] group cursor-pointer active:scale-98 transition-transform duration-200">
+<div class="relative h-48 w-full">
+<img alt="Artisan Cafe" class="w-full h-full object-cover" data-alt="A cozy, minimalist artisan cafe interior with warm wood furnishings and soft natural light streaming through a large window. Two cups of perfectly poured latte art sit on a wooden table alongside a delicate pastry. The atmosphere is inviting and nostalgic, utilizing a palette of warm cream, soft whites, and earthy tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO98xXGqh8qoA2PSOd7TXGMBIhnirt8KeRfBQriC0lqwWT4T2shwzMHllCEMuEKw8bawLpjId0qhx6DOs6CJ3WRbUT8M_XkvmdqnEZ7-rAT2EeTH8-2gjt81m2PnHic6j8d6lGjgx8gydAvIHY0a6Spp1Q7suqfixV6ARIcSiNipZKzQR_KJ1u4FMf3NgQpyvHAtQ5Aozqg33NEI03OselC3sHsg63oRTrquwjRa0xwFKL1NUmX6P8LfarVTW3UAYsPenXuRQ2bcbh"/>
+<button class="absolute top-4 right-4 p-2 bg-surface-container-lowest bg-opacity-80 backdrop-blur-sm rounded-full text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<div class="absolute bottom-4 left-4 flex gap-2">
+<span class="px-2 py-1 bg-secondary bg-opacity-20 backdrop-blur-md rounded text-on-surface font-caption text-caption">#Gourmet</span>
+<span class="px-2 py-1 bg-secondary bg-opacity-20 backdrop-blur-md rounded text-on-surface font-caption text-caption">#Cafe</span>
+</div>
+</div>
+<div class="p-md">
+<h3 class="font-headline-md text-headline-md text-on-background mb-xs group-hover:text-primary transition-colors">Kissa Nostalgia</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Hidden coffee shop in the back alleys of Kyoto known for their fluffy pancakes and drip coffee.</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="masonry-item bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(154,67,55,0.05)] group cursor-pointer active:scale-98 transition-transform duration-200">
+<div class="relative h-80 w-full">
+<img alt="Sunset Beach" class="w-full h-full object-cover" data-alt="A serene, untouched beach at sunset. The sky is a gradient of soft pinks, warm corals, and pale purples reflecting on gentle, shallow waves. Footprints suggest a quiet walk along the shore. The scene is spacious, calming, and embodies a 'gentle togetherness' aesthetic with a minimalist natural composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnImwgONn_UxcAHLgvrT9f3cjSzgRjsJ1HSspQV5EdY1UDs5SVW20X1Bi7x8lZi-KMy7OHB6VuVMgBYsAtl-G-ci1r8wr8Nq-WvgCESYAUw9YVsWLPSef14M6zMQXikaMoKkGXuu7m94fUv4QP__iKKAP9OiMj1sXmT1iiK5PIg8DuBnIgAuZ5qrGhsnty6m5JIZK_hD5bU3Y6_RMAGXtdHlssYiX6Co7Hj_awzAVoGEpJt0XV6dzAdKafg3XUZkZUufz0d-kOo6Nl"/>
+<button class="absolute top-4 right-4 p-2 bg-surface-container-lowest bg-opacity-80 backdrop-blur-sm rounded-full text-primary hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+<div class="absolute bottom-4 left-4 flex gap-2">
+<span class="px-2 py-1 bg-secondary bg-opacity-20 backdrop-blur-md rounded text-on-surface font-caption text-caption">#Scenery</span>
+</div>
+</div>
+<div class="p-md">
+<h3 class="font-headline-md text-headline-md text-on-background mb-xs group-hover:text-primary transition-colors">Miyako Island Sunset</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Rent a car and drive along the coast to catch the famous sunset. We should pack a small picnic.</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="masonry-item bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_10px_30px_rgba(154,67,55,0.05)] group cursor-pointer active:scale-98 transition-transform duration-200">
+<div class="relative h-56 w-full">
+<img alt="Glamping Site" class="w-full h-full object-cover" data-alt="A modern, minimalist glamping tent set in a lush, green forest clearing during twilight. String lights cast a warm, inviting glow over a small wooden deck. The environment feels secluded, peaceful, and tactile, utilizing a palette of deep sage greens, earthy browns, and soft white light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtg0dKdk0VhHdsIgtfLAUY-dnmfST2zqbpt_vf1sOHSQ57r3P4QaM6uZR94OcQqR9INEG9hoLAaBaDCF8nACAeeKhpPGJ8Dfr-iIgvmfcOHAvPcW87PAW-xdKXwvos4cjUzm6hPX5kpS8yOIYUHdbqll_JklqIeTPGAHAdFya0mbOxQdHcPxSm_xWv7EZNxyJIRH9pne6zbU7q1jKnjpYN9j7hMNwD2f79uXnZeU3rSXpPylAi5XR5UzWV2yjKZ4_ArBzD_5WeD_fU"/>
+<button class="absolute top-4 right-4 p-2 bg-surface-container-lowest bg-opacity-80 backdrop-blur-sm rounded-full text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<div class="absolute bottom-4 left-4 flex gap-2">
+<span class="px-2 py-1 bg-secondary bg-opacity-20 backdrop-blur-md rounded text-on-surface font-caption text-caption">#Stays</span>
+<span class="px-2 py-1 bg-secondary bg-opacity-20 backdrop-blur-md rounded text-on-surface font-caption text-caption">#Nature</span>
+</div>
+</div>
+<div class="p-md">
+<h3 class="font-headline-md text-headline-md text-on-background mb-xs group-hover:text-primary transition-colors">Forest Glamping</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">A luxurious tent stay surrounded by tall trees. We can do stargazing at night by the fire pit.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Shared Footer -->
+<footer class="w-full py-lg bg-surface-container-lowest mt-auto border-t border-outline-variant flex flex-col items-center gap-base px-margin-desktop">
+<h2 class="font-label-md text-label-md font-bold text-primary">ふたり日和</h2>
+<div class="flex gap-md mt-sm">
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mt-sm">© 2024 ふたり日和. Gentle Togetherness.</p>
+</footer>
+</main>
+<!-- Mobile Bottom Navigation (Only visible on mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-low border-t border-outline-variant flex justify-around items-center py-2 px-margin-mobile z-50 pb-safe">
+<a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-caption text-caption text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center p-2 text-primary font-bold border-t-2 border-primary -mt-2 pt-4" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-caption text-caption text-[10px]">Wishlist</span>
+</a>
+<div class="relative -top-6">
+<button class="w-12 h-12 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center shadow-md active:scale-95 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined mb-1">auto_stories</span>
+<span class="font-caption text-caption text-[10px]">Records</span>
+</a>
+<a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-caption text-caption text-[10px]">Profile</span>
+</a>
+</nav>
+</body></html>

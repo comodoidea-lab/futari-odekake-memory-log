@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ふたり日和 - おでかけの記録</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#241a00",
+                    "on-primary-fixed": "#400201",
+                    "outline": "#88726e",
+                    "background": "#fff8f6",
+                    "on-primary-fixed-variant": "#7c2d22",
+                    "primary": "#9a4337",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#745b00",
+                    "secondary": "#4a654f",
+                    "primary-container": "#e67e6e",
+                    "on-secondary-fixed-variant": "#334d38",
+                    "on-secondary-fixed": "#062010",
+                    "surface-container-low": "#fff0ee",
+                    "surface-tint": "#9a4337",
+                    "tertiary-container": "#cda72c",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#cceacf",
+                    "surface-dim": "#e8d6d3",
+                    "primary-fixed": "#ffdad4",
+                    "on-secondary-container": "#4e6953",
+                    "surface-bright": "#fff8f6",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#ebc246",
+                    "secondary-container": "#c9e7cc",
+                    "outline-variant": "#dbc1bc",
+                    "error": "#ba1a1a",
+                    "inverse-primary": "#ffb4a8",
+                    "on-primary-container": "#611911",
+                    "secondary-fixed-dim": "#b0ceb4",
+                    "primary-fixed-dim": "#ffb4a8",
+                    "surface-container-high": "#f6e4e1",
+                    "on-surface-variant": "#55423f",
+                    "on-tertiary-container": "#4f3d00",
+                    "on-error": "#ffffff",
+                    "surface": "#fff8f6",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#584400",
+                    "inverse-on-surface": "#ffedea",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#f0dfdc",
+                    "surface-container": "#fceae7",
+                    "on-surface": "#221918",
+                    "on-background": "#221918",
+                    "surface-variant": "#f0dfdc",
+                    "inverse-surface": "#382e2c",
+                    "tertiary-fixed": "#ffe08b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "margin-desktop": "48px",
+                    "xl": "64px",
+                    "md": "24px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "lg": "40px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "label-md": [
+                            "Be Vietnam Pro"
+                    ],
+                    "caption": [
+                            "Be Vietnam Pro"
+                    ],
+                    "headline-md": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "body-lg": [
+                            "Be Vietnam Pro"
+                    ],
+                    "display-lg-mobile": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "body-md": [
+                            "Be Vietnam Pro"
+                    ],
+                    "display-lg": [
+                            "Plus Jakarta Sans"
+                    ]
+            },
+            "fontSize": {
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "caption": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg-mobile": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg": [
+                            "40px",
+                            {
+                                    "lineHeight": "48px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .stamp-edge {
+            mask-image: radial-gradient(circle at 4px 4px, transparent 4px, black 5px);
+            mask-position: -4px -4px;
+            mask-size: 16px 16px;
+            -webkit-mask-image: radial-gradient(circle at 4px 4px, transparent 4px, black 5px);
+            -webkit-mask-position: -4px -4px;
+            -webkit-mask-size: 16px 16px;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 bg-surface dark:bg-surface flex justify-between items-center w-full px-margin-mobile h-16 sticky z-40">
+<div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A candid, warm profile photo of a young couple smiling together in a sunlit park, perfectly capturing the Gentle Togetherness aesthetic of the app. The colors are soft and nostalgic, with warm cream and coral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBknWtZuHBRhsWdqkgUuBc0G-4qwYf-_U_-GoOucc1BCaWWFdUjvZ6vogSIgTKCnxd-sKEG7bRdVkRQ-xU2CkH5VjiMmzvJ2PKmvl1Q2EIaaBigEN6RUjzt6cP0nMoNQLQz9g4ikUWkZvSdZBc-iV1H4mnlPg0cTbV5ePs5392y9sVcgGHEBxLpsZ1eMfjUkW8OG2RGiFwThwOXpMUJGdFiE6coNfi3S8UctadDsi7LtdxJplxuHyFVrhWrAp7FbIrTs806OIXLfu2I"/>
+</div>
+<h1 class="text-headline-md font-headline-md text-primary dark:text-inverse-primary absolute left-1/2 -translate-x-1/2">
+            おでかけの記録
+        </h1>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</header>
+<main class="max-w-[1200px] mx-auto pt-sm">
+<!-- Recent Memories Carousel -->
+<section class="mb-xl px-margin-mobile md:px-margin-desktop overflow-hidden">
+<h2 class="text-body-lg font-body-lg text-on-surface mb-md">最近の思い出</h2>
+<div class="flex overflow-x-auto gap-gutter pb-sm hide-scrollbar -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+<!-- Carousel Card 1 -->
+<div class="flex-shrink-0 w-[280px] bg-surface-container-lowest rounded-[24px] p-2 shadow-[0px_10px_30px_rgba(230,126,110,0.08)] hover:scale-98 transition-transform duration-200 cursor-pointer">
+<div class="h-[200px] rounded-[16px] overflow-hidden mb-3 relative">
+<img alt="Coastal trip" class="w-full h-full object-cover" data-alt="A serene landscape photo of a beautiful coastal town at sunset, radiating a warm, nostalgic feel. The scene is bathed in soft, golden hour light, reflecting the organic and tactile aesthetic of the brand. The color palette features warm creams, soft corals, and deep greens, evoking a sense of calm excitement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGVeZ-Ogws39BFAxLX6DyE8ESDn7KcNuXvywr8yGx-9suDRvXjpMHZkEeWGP7ZJeo9ppL_-V37o_PygVEx7mZ6CZ59hCHVzjFseppbIB1DnVStCg1NBeS8-5i7dRTezgcSdzQwaQj4073LXGACjtnOJsxxVlTTqTs6oYL4VdIF6eChDq3eekjD-2G4y3FfpMUMQrthJ7J2FaG7MeUI04VS3XCP_LFYOshceGmhabDNrWBQnqrRsP8-w94EqrxN5oTyr_oy9CIvY785"/>
+<div class="absolute top-3 right-3 bg-tertiary-container/90 text-on-tertiary-container text-caption font-caption px-3 py-1 rounded-full backdrop-blur-sm shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">local_cafe</span> Cafe
+                        </div>
+</div>
+<div class="px-2 pb-2">
+<p class="text-caption font-caption text-outline mb-1">2023.10.15 - 10.16</p>
+<h3 class="text-body-md font-body-md font-semibold text-on-surface">湘南の海辺をドライブ</h3>
+</div>
+</div>
+<!-- Carousel Card 2 -->
+<div class="flex-shrink-0 w-[280px] bg-surface-container-lowest rounded-[24px] p-2 shadow-[0px_10px_30px_rgba(230,126,110,0.08)] hover:scale-98 transition-transform duration-200 cursor-pointer">
+<div class="h-[200px] rounded-[16px] overflow-hidden mb-3 relative">
+<img alt="Forest trip" class="w-full h-full object-cover" data-alt="A lush, dense forest pathway shrouded in a gentle morning mist, creating a peaceful and intentional atmosphere. The lighting is soft and dappled, filtering through the trees. The overall mood is nostalgic and grounded, aligning with the warm cream and sage green tones of the visual identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGQTzEiZYHjzwYWC3hyleW_6Ge2oLqw1iGlaH6SyKdtTMJjUQlHlSLRciSzkKLno67Dp9wS8y8Y6-MIAuc9E0LzYkucA72zKQMOW88FoqMI_PXb-BTNJL6sF4m26q1VXrdoh3kAEqEJQABSv5YU4n-0DfxS-xAw_G-we7p0pSiCG5pWdOOuzDhCTyo4EKbGbcS4HhuZ7qYIywiJ2jdvFoeReXmXVQgv5ttOTiwoPpsLOLDrHjO6Ewmr199CgohadrwHJMe4wPHPlKf"/>
+<div class="absolute top-3 right-3 bg-secondary-container/90 text-on-secondary-container text-caption font-caption px-3 py-1 rounded-full backdrop-blur-sm shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">park</span> Nature
+                        </div>
+</div>
+<div class="px-2 pb-2">
+<p class="text-caption font-caption text-outline mb-1">2023.09.23</p>
+<h3 class="text-body-md font-body-md font-semibold text-on-surface">秋の奥多摩ハイキング</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- Timeline / Grid of Past Trips -->
+<section class="px-margin-mobile md:px-margin-desktop">
+<h2 class="text-body-lg font-body-lg text-on-surface mb-md">すべての記録</h2>
+<div class="relative">
+<!-- Timeline Line (Hidden on very small screens, visible on md) -->
+<div class="hidden md:block absolute left-[50px] top-4 bottom-0 w-[2px] bg-outline-variant/30"></div>
+<div class="flex flex-col gap-lg">
+<!-- Entry 1 -->
+<div class="flex gap-md md:gap-xl relative group cursor-pointer hover:opacity-90 transition-opacity">
+<!-- Stamp / Date Column -->
+<div class="flex flex-col items-center gap-2 w-[60px] md:w-[100px] shrink-0 z-10">
+<div class="w-12 h-12 md:w-16 md:h-16 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center stamp-edge shadow-sm relative group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[24px] md:text-[32px]" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<div class="text-center">
+<p class="text-caption font-caption font-semibold text-primary">Aug</p>
+<p class="text-body-md font-body-md text-on-surface">12</p>
+</div>
+</div>
+<!-- Content Card -->
+<div class="flex-grow bg-surface-container-lowest rounded-[24px] p-sm md:p-md shadow-[0px_10px_30px_rgba(230,126,110,0.05)] flex gap-4 md:gap-6 items-center">
+<div class="w-20 h-20 md:w-32 md:h-32 rounded-[16px] overflow-hidden shrink-0">
+<img alt="Dinner date" class="w-full h-full object-cover" data-alt="A close-up shot of an artisanal, hand-crafted dessert at a cozy local cafe, evoking a sense of shared, intimate experiences. The lighting is warm and natural, highlighting the textures of the food and the table. The style matches the tactile, modern minimalist aesthetic of the app with creamy whites and soft coral accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArgzkxfCl8y0_EY-rh55R4Vy9N0jIOQczNFHXmE3oBIJrdq_Rcz_AY5aEWbRw9Qbsgl3GkBHRmNPumnRo3tAEITTq4EqMKXzCKhr4dMTZSvxtXgQ1Q5JfhihrpB4aeXLjeVKw9MLSvHAR9XyR9Zzfcj0agGkN9UCUfeAciBQWlm9crqKJ4xppJBJ0xaEk7uJg1FmddbNUOEMGDTb2Y1c-e14x53WX41GbrAC69m9Yeuf-tq_Q9xK54H8tRdeg0mgOpxTfmWZQmJVdX"/>
+</div>
+<div class="flex-grow">
+<h3 class="text-body-lg font-body-lg font-medium text-on-surface mb-1">記念日ディナー</h3>
+<p class="text-caption font-caption text-outline-variant mb-2">恵比寿・代官山エリア</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-secondary/10 text-secondary text-caption font-caption px-2 py-0.5 rounded-md">#Anniversary</span>
+<span class="bg-secondary/10 text-secondary text-caption font-caption px-2 py-0.5 rounded-md">#Dinner</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Entry 2 -->
+<div class="flex gap-md md:gap-xl relative group cursor-pointer hover:opacity-90 transition-opacity">
+<!-- Stamp / Date Column -->
+<div class="flex flex-col items-center gap-2 w-[60px] md:w-[100px] shrink-0 z-10">
+<div class="w-12 h-12 md:w-16 md:h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center stamp-edge shadow-sm relative group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[24px] md:text-[32px]" style="font-variation-settings: 'FILL' 1;">train</span>
+</div>
+<div class="text-center">
+<p class="text-caption font-caption font-semibold text-primary">Jul</p>
+<p class="text-body-md font-body-md text-on-surface">28</p>
+</div>
+</div>
+<!-- Content Card -->
+<div class="flex-grow bg-surface-container-lowest rounded-[24px] p-sm md:p-md shadow-[0px_10px_30px_rgba(230,126,110,0.05)] flex gap-4 md:gap-6 items-center">
+<div class="w-20 h-20 md:w-32 md:h-32 rounded-[16px] overflow-hidden shrink-0">
+<img alt="Train trip" class="w-full h-full object-cover" data-alt="A vintage train window view showing a passing lush green countryside on a bright, sunny afternoon. The mood is nostalgic and travel-focused, fitting the digital scrap-book concept. The colors emphasize rich greens and warm, bright lighting, conveying a feeling of calm excitement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6JQX1LHaiXCRjGrSrjWMUbMw7MQt-dR05oa-j4ORhbdcYVS2iz44g6guoAz8uQmTF7BAKxQYgiBGGBjdZw_1Cwn6iJ70EITfQ-MZeAQvUj29DbxpkNMLhyZCHgu3sjd5WPenF7HmZ7qRyQ-3lXk23R_I5UPnFr11FtAs_KnJ4ebYLbVskOIwSaFRBRqSXoF95re1dF8xOcoNMNPIAWNq4GjdmhdkuWKirl9tU9Uc9d64qw1J8dm2a7PP-KzW5myt1UPC0lWfNXD5z"/>
+</div>
+<div class="flex-grow">
+<h3 class="text-body-lg font-body-lg font-medium text-on-surface mb-1">箱根温泉旅行</h3>
+<p class="text-caption font-caption text-outline-variant mb-2">神奈川県</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-secondary/10 text-secondary text-caption font-caption px-2 py-0.5 rounded-md">#Relaxing</span>
+<span class="bg-secondary/10 text-secondary text-caption font-caption px-2 py-0.5 rounded-md">#Onsen</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Entry 3 -->
+<div class="flex gap-md md:gap-xl relative group cursor-pointer hover:opacity-90 transition-opacity">
+<!-- Stamp / Date Column -->
+<div class="flex flex-col items-center gap-2 w-[60px] md:w-[100px] shrink-0 z-10">
+<div class="w-12 h-12 md:w-16 md:h-16 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center stamp-edge shadow-sm relative group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[24px] md:text-[32px]" style="font-variation-settings: 'FILL' 1;">museum</span>
+</div>
+<div class="text-center">
+<p class="text-caption font-caption font-semibold text-primary">Jun</p>
+<p class="text-body-md font-body-md text-on-surface">05</p>
+</div>
+</div>
+<!-- Content Card -->
+<div class="flex-grow bg-surface-container-lowest rounded-[24px] p-sm md:p-md shadow-[0px_10px_30px_rgba(230,126,110,0.05)] flex gap-4 md:gap-6 items-center">
+<div class="w-20 h-20 md:w-32 md:h-32 rounded-[16px] overflow-hidden shrink-0">
+<img alt="Museum visit" class="w-full h-full object-cover" data-alt="An abstract, modern architectural detail inside a brightly lit art museum. The composition is clean, minimalist, and serene, focusing on light and shadow. The aesthetic uses soft whites and subtle tonal shifts, perfectly aligning with the app's modern minimalist and airy design guidelines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAg3hdZB2K1Mll25cGouzDqWdabIKg_8mceggCAQqeKenu-ci-28Ig6MdxKi2HQUGIJ8Grcj9Ink2DH_uE3m6Umg42oIKhUqERGYnhbIod5O1y4aF2fNAAze5j4zoM3kcuIK4GotXBztrC7waON7XctOGM0LEdRLn0O6BWr7hsUUxofq7ZrCYEnVscf4ld3qjrZ-b_o4MC1vtcD-jiZxAgmiXYDMgYxcG0_DayHD5sGJIfvTD0MH4dfyTYEoKHbAM7my_TT-a4MhVEq"/>
+</div>
+<div class="flex-grow">
+<h3 class="text-body-lg font-body-lg font-medium text-on-surface mb-1">現代美術館めぐり</h3>
+<p class="text-caption font-caption text-outline-variant mb-2">東京都内</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-secondary/10 text-secondary text-caption font-caption px-2 py-0.5 rounded-md">#Art</span>
+<span class="bg-secondary/10 text-secondary text-caption font-caption px-2 py-0.5 rounded-md">#Indoor</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="docked full-width bottom-0 rounded-t-xl bg-surface-container dark:bg-surface-container shadow-[0px_-2px_10px_rgba(230,126,110,0.08)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:bg-primary-container/50 transition-colors">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-md font-label-md mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:bg-primary-container/50 transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="text-label-md font-label-md mt-1">Wishlist</span>
+</button>
+<!-- Active Nav Item -->
+<button class="flex flex-col items-center justify-center bg-primary-container dark:bg-on-primary-fixed-variant text-on-primary-container dark:text-primary-fixed rounded-full px-4 py-1 scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="map" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="text-label-md font-label-md mt-1">Records</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:bg-primary-container/50 transition-colors">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+<span class="text-label-md font-label-md mt-1">Collections</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:bg-primary-container/50 transition-colors">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-label-md font-label-md mt-1">AI Planner</span>
+</button>
+</nav>
+</body></html>

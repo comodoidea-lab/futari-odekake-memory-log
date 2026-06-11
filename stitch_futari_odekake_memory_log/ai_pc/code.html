@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Planner - ふたり日和</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed-dim": "#ffb4a8",
+                      "secondary-fixed": "#cceacf",
+                      "on-secondary-container": "#4e6953",
+                      "on-secondary-fixed-variant": "#334d38",
+                      "primary": "#9a4337",
+                      "on-tertiary-fixed-variant": "#584400",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#ebc246",
+                      "on-surface-variant": "#55423f",
+                      "on-primary-container": "#611911",
+                      "surface-container-high": "#f6e4e1",
+                      "surface-container-low": "#fff0ee",
+                      "on-error": "#ffffff",
+                      "on-background": "#221918",
+                      "on-tertiary-fixed": "#241a00",
+                      "tertiary-container": "#cda72c",
+                      "background": "#fff8f6",
+                      "secondary-container": "#c9e7cc",
+                      "on-primary-fixed": "#400201",
+                      "on-secondary-fixed": "#062010",
+                      "secondary": "#4a654f",
+                      "primary-container": "#e67e6e",
+                      "surface": "#fff8f6",
+                      "inverse-on-surface": "#ffedea",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "error-container": "#ffdad6",
+                      "inverse-surface": "#382e2c",
+                      "secondary-fixed-dim": "#b0ceb4",
+                      "tertiary-fixed": "#ffe08b",
+                      "surface-dim": "#e8d6d3",
+                      "primary-fixed": "#ffdad4",
+                      "tertiary": "#745b00",
+                      "surface-container-highest": "#f0dfdc",
+                      "inverse-primary": "#ffb4a8",
+                      "outline-variant": "#dbc1bc",
+                      "outline": "#88726e",
+                      "on-primary-fixed-variant": "#7c2d22",
+                      "on-tertiary-container": "#4f3d00",
+                      "surface-tint": "#9a4337",
+                      "surface-bright": "#fff8f6",
+                      "surface-variant": "#f0dfdc",
+                      "on-primary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#fceae7",
+                      "on-surface": "#221918",
+                      "on-secondary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px",
+                      "2xl": "1.5rem"
+              },
+              "spacing": {
+                      "sm": "12px",
+                      "base": "8px",
+                      "lg": "40px",
+                      "xl": "64px",
+                      "margin-mobile": "20px",
+                      "margin-desktop": "48px",
+                      "xs": "4px",
+                      "md": "24px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "caption": [
+                              "Be Vietnam Pro"
+                      ],
+                      "body-md": [
+                              "Be Vietnam Pro"
+                      ],
+                      "label-md": [
+                              "Be Vietnam Pro"
+                      ],
+                      "body-lg": [
+                              "Be Vietnam Pro"
+                      ],
+                      "display-lg-mobile": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+        
+        /* Custom Sparkle Animation for Button */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        .sparkle-icon {
+            animation: sparkle 2s infinite ease-in-out;
+        }
+        
+        /* Smooth Scrollbar for Left Panel */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: theme('colors.outline-variant');
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden antialiased font-body-md text-body-md">
+<!-- Desktop SideNav (Hidden on Mobile) -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 py-md px-base bg-surface-container-low shadow-sm z-50">
+<div class="mb-xl flex items-center gap-sm px-4">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-variant flex-shrink-0">
+<img alt="Couple profile picture" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt__hnx58dbRAxEiX0RhtjKNLnXBsqgYUgpdTgSocFgW54YdKdk9iV4FSVbOZ1fNup0zd6_l58irYHzINaIuVK4oviGb_mhsgSwwIU4E8X57W6rs7-GPzWlylIvewjip4YuxszXR6256xMHSw-DqXny3JIsAAYhoSNAX027zSdAzIFduxH2uwIXVr8bLnZVxFQwVc9guXr8jcMweWXRbUkoYcfFVFDpdSbOKWFl54gKW0gJydzpF8xe0pZb4mD-A63tBPKikkQpkpg"/>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary">ふたり日和</h1>
+<p class="font-caption text-caption text-on-surface-variant">Planning our journey</p>
+</div>
+</div>
+<div class="flex-1 space-y-2">
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container-high transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">home</span>
+                Home
+            </a>
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container-high transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">favorite</span>
+                Wishlist
+            </a>
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container-high transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">auto_stories</span>
+                Records
+            </a>
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container-high transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">auto_awesome_motion</span>
+                Collections
+            </a>
+<a class="flex items-center gap-base bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 transition-all scale-98 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined icon-fill text-primary">assistant_device</span>
+                AI Planner
+            </a>
+</div>
+<div class="mt-auto space-y-2 pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container-high transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-base text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container-high transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">help</span>
+                Support
+            </a>
+</div>
+</nav>
+<!-- Mobile TopNavBar -->
+<nav class="md:hidden flex justify-between items-center w-full h-20 px-margin-mobile bg-background fixed top-0 z-50">
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary">ふたり日和</h1>
+<button class="text-on-surface-variant">
+<span class="material-symbols-outlined text-[32px]">settings</span>
+</button>
+</nav>
+<!-- Main Content Area (Split Screen on Desktop, Stacked on Mobile) -->
+<main class="flex-1 flex flex-col md:flex-row md:ml-64 h-full pt-20 md:pt-0">
+<!-- Left Panel: Planning Controls & Timeline -->
+<section class="w-full md:w-[45%] h-full flex flex-col bg-surface overflow-y-auto custom-scrollbar relative z-10 shadow-[5px_0_15px_rgba(154,67,55,0.05)] border-r border-outline-variant/30">
+<div class="p-margin-mobile md:p-margin-desktop flex-1 flex flex-col gap-lg">
+<!-- Header -->
+<div>
+<h2 class="font-headline-md text-headline-md text-on-background mb-xs">Craft Your Perfect Day</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Let the AI suggest a gentle pace for your next date.</p>
+</div>
+<!-- Input Form -->
+<div class="space-y-md bg-surface-container-lowest p-6 rounded-2xl shadow-[0_10px_30px_rgba(230,126,110,0.08)] border border-surface-container-highest">
+<!-- Destination -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs ml-1">Where to?</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">location_on</span>
+<input class="w-full bg-surface-bright border border-outline-variant rounded-lg py-3 pl-10 pr-4 focus:ring-2 focus:ring-primary-container focus:border-transparent font-body-md text-body-md text-on-surface transition-all" placeholder="Enter a city or area" type="text" value="Kamakura, Kanagawa"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Date/Duration -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs ml-1">Date</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">calendar_today</span>
+<input class="w-full bg-surface-bright border border-outline-variant rounded-lg py-3 pl-10 pr-4 focus:ring-2 focus:ring-primary-container focus:border-transparent font-body-md text-body-md text-on-surface transition-all" type="text" value="Oct 14"/>
+</div>
+</div>
+<!-- Pace -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs ml-1">Pace</label>
+<div class="relative">
+<select class="w-full bg-surface-bright border border-outline-variant rounded-lg py-3 px-4 appearance-none focus:ring-2 focus:ring-primary-container focus:border-transparent font-body-md text-body-md text-on-surface transition-all">
+<option>Relaxing</option>
+<option>Moderate</option>
+<option>Active</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Vibes (Chips) -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-sm ml-1">Vibe</label>
+<div class="flex flex-wrap gap-2">
+<button class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md border border-secondary/20 hover:bg-secondary hover:text-on-secondary transition-colors">#Cafe</button>
+<button class="bg-surface-variant text-on-surface-variant px-4 py-2 rounded-full font-label-md text-label-md border border-outline-variant hover:bg-surface-container-highest transition-colors">#Nature</button>
+<button class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md border border-secondary/20 hover:bg-secondary hover:text-on-secondary transition-colors">#Photography</button>
+<button class="bg-surface-variant text-on-surface-variant px-4 py-2 rounded-full font-label-md text-label-md border border-outline-variant hover:bg-surface-container-highest transition-colors">#Shopping</button>
+</div>
+</div>
+<!-- Generate Button -->
+<button class="w-full bg-primary-container text-on-primary hover:bg-primary transition-all duration-300 py-4 rounded-xl font-label-md text-label-md flex justify-center items-center gap-2 shadow-[0_4px_14px_rgba(230,126,110,0.3)] hover:shadow-[0_6px_20px_rgba(230,126,110,0.4)] active:scale-[0.98] mt-4 relative overflow-hidden group">
+<span class="material-symbols-outlined sparkle-icon absolute left-1/4 text-tertiary-fixed">auto_awesome</span>
+<span class="material-symbols-outlined relative z-10">magic_button</span>
+<span class="relative z-10">Generate Plan</span>
+<span class="material-symbols-outlined sparkle-icon absolute right-1/4 text-tertiary-fixed" style="animation-delay: 1s;">auto_awesome</span>
+</button>
+</div>
+<!-- Draft Timeline Area -->
+<div class="mt-4 flex-1">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-md text-headline-md text-on-background">Draft Timeline</h3>
+<span class="text-xs text-primary font-medium bg-primary-fixed px-2 py-1 rounded">AI Suggested</span>
+</div>
+<div class="relative pl-6 border-l-2 border-surface-variant space-y-8 pb-8">
+<!-- Timeline Item 1 -->
+<div class="relative">
+<div class="absolute -left-[35px] top-1 w-4 h-4 rounded-full border-4 border-background bg-primary z-10"></div>
+<div class="text-sm font-label-md text-primary mb-1">10:00 AM</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-surface-variant hover:border-primary-container transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-label-md text-label-md text-on-background font-bold">Arrive at Kamakura Station</h4>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">train</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant">Meet up at the East Exit. Grab a quick coffee before heading out.</p>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative">
+<div class="absolute -left-[35px] top-1 w-4 h-4 rounded-full border-4 border-background bg-secondary z-10"></div>
+<div class="text-sm font-label-md text-secondary mb-1">10:30 AM</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-surface-variant hover:border-secondary transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-label-md text-label-md text-on-background font-bold">Stroll through Komachi-dori</h4>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary transition-colors text-[20px]">storefront</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant">Enjoy window shopping and some street food snacks.</p>
+<div class="mt-3 w-full h-24 rounded-lg overflow-hidden relative">
+<img alt="Komachi-dori" class="w-full h-full object-cover" data-alt="A vibrant, bustling street scene in Japan with traditional shops lining the narrow pedestrian road. The image has a warm, inviting light-mode aesthetic with soft cream and coral undertones. Shoppers are walking casually under clear blue skies, creating a relaxed, nostalgic travel mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVRbvUbxTapHPvsDLBKxo5vL_jnKRblEw_HluCrDSl_TaWDJnCF6qbGjkDHfuO59aF8sdSo9XJralrmPoeo32pumiAI9-FMTLX5lhV-MqCkXMas9e45veIBBg6iBCuXYfMg9Wcn9W2Yz7SkCo3EBLvX7fqcUuFYsHEOjiRtwE5p5lrgxAXBAJdOWD4LtR2iuW0ZD2dv4MOi2Fba5wvXXEQCldLVGN8U-iEqQWH8P0ak_dYNJLKDVQD4dv9hUsNz5F_lI0m2uQXqsuq"/>
+</div>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative">
+<div class="absolute -left-[35px] top-1 w-4 h-4 rounded-full border-4 border-background bg-tertiary-container z-10"></div>
+<div class="text-sm font-label-md text-tertiary mb-1">12:30 PM</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border border-surface-variant hover:border-tertiary-container transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-label-md text-label-md text-on-background font-bold">Lunch at Verve Coffee</h4>
+<span class="material-symbols-outlined text-outline group-hover:text-tertiary transition-colors text-[20px]">restaurant</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant">Relaxing lunch break. Try their signature pour-over.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Panel: Interactive Map Map -->
+<section class="hidden md:block w-[55%] h-full relative bg-surface-container-highest">
+<!-- Simulated Map Background Image using realistic prompt -->
+<div class="absolute inset-0 w-full h-full">
+<img alt="Map of Kamakura" class="w-full h-full object-cover opacity-80" data-alt="An elegant, soft-toned aerial map view of Kamakura, Japan, designed with a minimalist UI aesthetic. The map features gentle cream and sage green landmasses with subtle, low-opacity pastel blue waters. The lighting is bright and flat, characteristic of modern light-mode interface design, ensuring pins and UI elements would stand out clearly against the calming geography." data-location="Kamakura" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKHd3p17sEs7KGLsJr31LulrHMQqMqXfQUh7gZF-7KNvrIo83Vx6E0aNn_mW9V4bls0pE2NnSQnIrO4oMHukYUIy0F_BlHUgdLv4Esd1S0HdnlnLKiMsFtYeVwjtnTMHGbhawHHhROMreKOF-mB_QUANfXWX5FYDiAmsNWFuhKrJomFLqzjR1g5QbneFJd6djU17Zco3nGz__KRGQHPVbIFjh3oKjFef3STWvFuqem0sPvt8Usv6KFUL3WvTuKBU0-JIY1lxiNAEBa"/>
+</div>
+<!-- Map Overlay Controls -->
+<div class="absolute top-margin-desktop right-margin-desktop flex flex-col gap-2">
+<button class="w-10 h-10 bg-surface-container-lowest rounded-full shadow-md flex items-center justify-center text-on-surface hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="w-10 h-10 bg-surface-container-lowest rounded-full shadow-md flex items-center justify-center text-on-surface hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<button class="w-10 h-10 bg-surface-container-lowest rounded-full shadow-md flex items-center justify-center text-primary mt-4 hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined icon-fill">my_location</span>
+</button>
+</div>
+<!-- Map Pins (Simulated) -->
+<div class="absolute top-[30%] left-[40%] group cursor-pointer">
+<div class="relative">
+<div class="w-10 h-10 bg-primary-container rounded-full rounded-br-none rotate-45 flex items-center justify-center shadow-lg border-2 border-surface-container-lowest group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-primary -rotate-45 text-[20px]">train</span>
+</div>
+<!-- Label Tooltip -->
+<div class="absolute top-12 left-1/2 -translate-x-1/2 bg-surface-container-lowest px-3 py-1.5 rounded shadow-sm text-xs font-label-md text-on-background whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+                        Kamakura Station
+                    </div>
+</div>
+</div>
+<div class="absolute top-[45%] left-[55%] group cursor-pointer">
+<div class="relative">
+<div class="w-10 h-10 bg-secondary rounded-full rounded-br-none rotate-45 flex items-center justify-center shadow-lg border-2 border-surface-container-lowest group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-secondary -rotate-45 text-[20px]">storefront</span>
+</div>
+<!-- Label Tooltip -->
+<div class="absolute top-12 left-1/2 -translate-x-1/2 bg-surface-container-lowest px-3 py-1.5 rounded shadow-sm text-xs font-label-md text-on-background whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+                        Komachi-dori
+                    </div>
+</div>
+</div>
+<!-- Connection Path (Simulated SVG) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 1;">
+<path class="opacity-70" d="M 450 250 Q 500 300 550 380" fill="none" stroke="theme('colors.primary-fixed-dim')" stroke-dasharray="6 6" stroke-width="3"></path>
+</svg>
+</section>
+</main>
+<!-- Mobile BottomNavBar (Hidden on Desktop) -->
+<nav class="md:hidden fixed bottom-0 w-full bg-surface-container-low shadow-[0_-4px_20px_rgba(0,0,0,0.05)] pb-safe z-50">
+<div class="flex justify-around items-center h-16 px-4">
+<a class="flex flex-col items-center justify-center w-16 h-full text-on-surface-variant" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-caption text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center w-16 h-full text-on-surface-variant" href="#">
+<span class="material-symbols-outlined mb-1">favorite</span>
+<span class="font-caption text-[10px]">Wishlist</span>
+</a>
+<a class="flex flex-col items-center justify-center w-16 h-full text-primary" href="#">
+<span class="material-symbols-outlined icon-fill mb-1">assistant_device</span>
+<span class="font-caption text-[10px] font-bold">Planner</span>
+</a>
+<a class="flex flex-col items-center justify-center w-16 h-full text-on-surface-variant" href="#">
+<span class="material-symbols-outlined mb-1">auto_awesome_motion</span>
+<span class="font-caption text-[10px]">Collections</span>
+</a>
+</div>
+</nav>
+</body></html>
