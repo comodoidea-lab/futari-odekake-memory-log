@@ -8,11 +8,61 @@ import {
   type GeneratedPlan,
 } from '../lib/gemini'
 import { usePlans } from '../hooks/usePlans'
-import { useWishes } from '../hooks/useWishes'
-import type { PlanStop } from '../types'
+import { useWishes, type WishInput } from '../hooks/useWishes'
+import type { PlanStop, TripPlan, WishCategory } from '../types'
 
 const VIBES = ['カフェ', '自然', '写真映え', '買い物', 'のんびり', 'アクティブ']
 const PACES = ['ゆったり', 'ふつう', 'よくばり']
+
+function vibeToCategory(vibes: string[]): WishCategory {
+  if (vibes.some((v) => v.includes('温泉'))) return 'hotspring'
+  if (vibes.some((v) => v.includes('カフェ') || v.includes('グルメ'))) return 'gourmet'
+  if (vibes.some((v) => v.includes('自然') || v.includes('写真') || v.includes('絶景')))
+    return 'scenery'
+  if (vibes.some((v) => v.includes('宿') || v.includes('泊'))) return 'stay'
+  return 'activity'
+}
+
+function stopTagToCategory(tag?: string): WishCategory | null {
+  if (!tag) return null
+  const t = tag.replace(/^#/, '').toLowerCase()
+  if (t.includes('cafe') || t.includes('カフェ') || t.includes('グルメ')) return 'gourmet'
+  if (t.includes('nature') || t.includes('自然') || t.includes('photo')) return 'scenery'
+  if (t.includes('温泉') || t.includes('onsen')) return 'hotspring'
+  if (t.includes('shop') || t.includes('買い物')) return 'activity'
+  return null
+}
+
+/** 保存したプランから Wish 入力データを生成する */
+function buildWishInputsFromPlan(plan: TripPlan): WishInput[] {
+  const baseCategory = vibeToCategory(plan.vibes)
+  const wishes: WishInput[] = [
+    {
+      title: plan.destination,
+      note: [plan.summary, plan.date ? `予定日: ${plan.date}` : '']
+        .filter(Boolean)
+        .join('\n'),
+      category: baseCategory,
+      tags: [...plan.vibes],
+      photo: null,
+    },
+  ]
+
+  const seen = new Set([plan.destination])
+  for (const stop of plan.stops) {
+    if (seen.has(stop.title)) continue
+    seen.add(stop.title)
+    const tag = stop.tag?.replace(/^#/, '')
+    wishes.push({
+      title: stop.title,
+      note: stop.description,
+      category: stopTagToCategory(stop.tag) ?? baseCategory,
+      tags: tag ? [tag] : [],
+      photo: null,
+    })
+  }
+  return wishes
+}
 
 function ApiKeySection() {
   const [key, setKey] = useState(getGeminiApiKey())
@@ -112,7 +162,9 @@ function Timeline({ stops }: { stops: PlanStop[] }) {
 
 export function PlannerPage() {
   const { plans, savePlan, removePlan } = usePlans()
-  const { wishes } = useWishes()
+  const { wishes, addWish } = useWishes()
+  const [addedToWishlist, setAddedToWishlist] = useState<Set<string>>(new Set())
+  const [addingPlanId, setAddingPlanId] = useState<string | null>(null)
 
   const [tripType, setTripType] = useState<'day' | 'overnight'>('day')
   const [destination, setDestination] = useState('')
@@ -161,6 +213,19 @@ export function PlannerPage() {
       summary: draft.summary,
     })
     setDraftSaved(true)
+  }
+
+  async function handleAddPlanToWishlist(plan: TripPlan) {
+    setAddingPlanId(plan.id)
+    try {
+      const inputs = buildWishInputsFromPlan(plan)
+      for (const input of inputs) {
+        await addWish(input)
+      }
+      setAddedToWishlist((prev) => new Set(prev).add(plan.id))
+    } finally {
+      setAddingPlanId(null)
+    }
   }
 
   return (
@@ -307,16 +372,21 @@ export function PlannerPage() {
         {/* 保存済みプラン */}
         {plans.length > 0 && (
           <section className="flex flex-col gap-3">
-            <h3 className="font-display text-xl font-semibold text-on-surface">
-              保存したプラン
-            </h3>
+            <div>
+              <h3 className="font-display text-xl font-semibold text-on-surface">
+                保存したプラン
+              </h3>
+              <p className="mt-1 text-sm text-on-surface-variant">
+                気になるプランをWishリストに登録できます。
+              </p>
+            </div>
             {plans.map((plan) => (
               <SavedPlanCard
                 key={plan.id}
-                destination={plan.destination}
-                date={plan.date}
-                summary={plan.summary}
-                stops={plan.stops}
+                plan={plan}
+                addedToWishlist={addedToWishlist.has(plan.id)}
+                adding={addingPlanId === plan.id}
+                onAddToWishlist={() => handleAddPlanToWishlist(plan)}
                 onRemove={() => {
                   if (confirm(`「${plan.destination}」のプランを削除しますか？`))
                     removePlan(plan.id)
@@ -331,44 +401,81 @@ export function PlannerPage() {
 }
 
 function SavedPlanCard({
-  destination,
-  date,
-  summary,
-  stops,
+  plan,
+  addedToWishlist,
+  adding,
+  onAddToWishlist,
   onRemove,
 }: {
-  destination: string
-  date: string
-  summary: string
-  stops: PlanStop[]
+  plan: TripPlan
+  addedToWishlist: boolean
+  adding: boolean
+  onAddToWishlist: () => void
   onRemove: () => void
 }) {
   const [open, setOpen] = useState(false)
+  const { destination, date, summary, stops } = plan
   return (
     <Card className="p-5">
-      <button
-        className="flex w-full items-center justify-between text-left"
-        onClick={() => setOpen(!open)}
-      >
-        <div>
+      <div className="flex items-start justify-between gap-3">
+        <button
+          className="min-w-0 flex-1 text-left"
+          onClick={() => setOpen(!open)}
+        >
           <p className="font-display text-lg font-semibold text-on-surface">
             {destination}
           </p>
           <p className="text-sm text-on-surface-variant">
             {date || '日付未定'} ・ {stops.length}スポット
           </p>
+        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            disabled={adding || addedToWishlist}
+            onClick={(e) => {
+              e.stopPropagation()
+              onAddToWishlist()
+            }}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 active:scale-[0.98] disabled:opacity-60 ${
+              addedToWishlist
+                ? 'bg-secondary-container text-on-secondary-container'
+                : 'bg-primary-container text-on-primary shadow-soft-sm hover:brightness-105'
+            }`}
+          >
+            <Icon name={addedToWishlist ? 'check' : 'favorite'} filled={!addedToWishlist} className="text-[16px]" />
+            {adding ? '追加中…' : addedToWishlist ? 'Wishに追加済み' : 'Wishリストに追加'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            className="rounded-full p-1 text-on-surface-variant hover:bg-surface-container"
+            aria-label={open ? '閉じる' : '詳細を開く'}
+          >
+            <Icon
+              name={open ? 'expand_less' : 'expand_more'}
+              className="text-on-surface-variant"
+            />
+          </button>
         </div>
-        <Icon
-          name={open ? 'expand_less' : 'expand_more'}
-          className="text-on-surface-variant"
-        />
-      </button>
+      </div>
       {open && (
         <div className="animate-fade-in-up mt-4 border-t border-outline-variant/30 pt-4">
           <p className="mb-4 text-sm leading-relaxed text-on-surface-variant">
             {summary}
           </p>
           <Timeline stops={stops} />
+          {!addedToWishlist && (
+            <Button
+              variant="secondary"
+              className="mt-4 w-full"
+              disabled={adding}
+              onClick={onAddToWishlist}
+            >
+              <Icon name="favorite" filled className="text-[20px]" />
+              {adding ? 'Wishリストに追加中…' : 'このプランをWishリストに追加'}
+            </Button>
+          )}
           <button
             onClick={onRemove}
             className="mt-4 text-xs text-on-surface-variant/70 underline hover:text-error"
